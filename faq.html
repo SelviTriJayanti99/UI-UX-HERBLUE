@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | HerBlue Indonesia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* BACKGROUND GRADASI DINAMIS */
+        body {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f5f3ff 50%, #ede9fe 100%);
+            background-attachment: fixed;
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0; color: #333;
+            min-height: 100vh;
+        }
+
+        /* HEADER NAVIGASI */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #4b0082;
+            padding: 15px 0;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 15px rgba(75, 0, 130, 0.05);
+        }
+
+        .container {
+            width: 95%; max-width: 1200px;
+            margin: 0 auto; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; align-items: center; }
+        nav ul li a { text-decoration: none; color: #555; font-weight: 600; font-size: 16px; transition: all 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { color: #4b0082; font-weight: 700; }
+
+        /* KONTEN FAQ DENGAN GLASSMORPHISM */
+        .faq-wrapper {
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(75, 0, 130, 0.1);
+        }
+
+        .faq-title {
+            text-align: center;
+            background: linear-gradient(to right, #4b0082, #6a0dad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .faq-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 50px;
+        }
+
+        /* ACCORDION STYLE */
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(75, 0, 130, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 25px;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            color: #222;
+            text-align: left;
+            font-family: 'Poppins';
+        }
+
+        .faq-question i.toggle-icon {
+            color: #4b0082;
+            transition: 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #faf9ff;
+        }
+
+        .answer-content {
+            padding: 0 25px 25px 25px;
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* ACTIVE STATE */
+        .faq-item.active {
+            border-color: #4b0082;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px; /* Sesuaikan dengan panjang teks */
+        }
+
+        .faq-item.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* CONTACT BOX */
+        .contact-box {
+            background: linear-gradient(135deg, #4b0082, #6a0dad);
+            padding: 35px;
+            border-radius: 20px;
+            margin-top: 50px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 25px rgba(75, 0, 130, 0.2);
+        }
+
+        .contact-box p { margin: 0 0 20px 0; font-size: 18px; font-weight: 500; }
+        .btn-hubungi { 
+            background: white; 
+            color: #4b0082; 
+            text-decoration: none; 
+            padding: 12px 35px; 
+            border-radius: 50px; 
+            font-weight: 700; 
+            transition: 0.3s; 
+            display: inline-block; 
+        }
+        .btn-hubungi:hover { 
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="logo">
+                    <img src="logo.png" alt="HerBlue" style="height: 65px; width: auto; display: block;">
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="faq.html" class="active">FAQ</a></li>
+                    <li><a href="contact.html">Kontak</a></li>
+                    <li><a href="login.html"><i class="fas fa-user"></i> Profil</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="faq-wrapper">
+        <h1 class="faq-title">Frequently Asked Questions</h1>
+        <p class="faq-subtitle">Punya pertanyaan? Kami punya jawabannya.</p>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Bagaimana cara saya memesan produk?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="faq-answer">
+                <div class="answer-content">
+                    Pilih varian produk bunga telang favorit Anda di halaman <strong>"Menu"</strong>, lalu klik tombol <strong>"Beli Sekarang"</strong>. Anda akan diarahkan ke halaman Checkout untuk mengisi alamat, memilih jumlah pesanan, dan menentukan metode pembayaran.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Produk mana yang paling cocok untuk saya?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="faq-answer">
+                <div class="answer-content">
+                    Jika Anda menyukai kepraktisan, pilih varian <strong>Minuman Kaleng</strong>. Untuk berkreasi di dapur, gunakan <strong>Bubuk Bunga Telang</strong>. Jika ingin relaksasi teh murni, pilih <strong>Bunga Kering Premium</strong> kami. Semuanya mengandung manfaat antioksidan yang tinggi!
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Apakah HerBlue menerima pesanan jumlah besar (B2B)?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="faq-answer">
+                <div class="answer-content">
+                    Tentu saja! Kami melayani pemesanan khusus untuk <i>event organizer</i>, pernikahan, kafe, atau restoran. Hubungi layanan pelanggan kami untuk mendapatkan <strong>harga grosir spesial</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Berapa lama waktu pengirimannya?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="faq-answer">
+                <div class="answer-content">
+                    Area Barombong & Gowa: <strong>Sama hari (Same-day)</strong>. <br>
+                    Luar Kota: Estimasi <strong>2-3 hari kerja</strong> menggunakan ekspedisi pilihan Anda.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                <span>Apakah pembayaran bisa COD?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="faq-answer">
+                <div class="answer-content">
+                    Ya, kami mendukung pembayaran <strong>COD (Bayar di Tempat)</strong>, Transfer Bank, dan QRIS untuk memudahkan transaksi Anda.
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-box">
+            <p>Belum menemukan jawaban yang dicari?</p>
+            <a href="https://wa.me/6281340316651?text=Halo,%20saya%20ingin%20bertanya%20tentang%20produk%20HerBlue" 
+               class="btn-hubungi" 
+               target="_blank">
+                <i class="fab fa-whatsapp"></i> Tanya Langsung via WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            const parent = element.parentElement;
+            
+            // Tutup faq lain yang sedang terbuka (Optional)
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== parent) {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Toggle kelas active pada yang diklik
+            parent.classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

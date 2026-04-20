@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - HerBlue</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            /* Latar belakang gradasi hidup */
+            background: radial-gradient(at 0% 0%, #fcfaff 0px, transparent 50%),
+                        radial-gradient(at 100% 100%, #f0e6ff 0px, transparent 50%),
+                        #ffffff;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        .hero-about {
+            text-align: center;
+            padding: 150px 20px 60px;
+        }
+
+        .hero-about h1 {
+            font-size: 48px;
+            color: #4b0082;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(75, 0, 130, 0.1);
+        }
+
+        /* Container Filosofi dengan Glassmorphism */
+        .philosophy-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(75, 0, 130, 0.05);
+            margin-bottom: 80px;
+        }
+
+        .image-container img {
+            width: 100%;
+            border-radius: 20px;
+            /* Glow ungu tipis pada gambar */
+            box-shadow: 0 0 30px rgba(75, 0, 130, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Kartu Visi Misi dengan Glow Pekat (Warna #4B0082) */
+        .vision-mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card-about {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            /* Glow yang kamu inginkan */
+            box-shadow: 0 0 20px rgba(75, 0, 130, 0.15);
+        }
+
+        .card-about:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(75, 0, 130, 0.4);
+        }
+
+        .card-about h3 {
+            color: #4b0082;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .card-about p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            margin-top: 50px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+             <div class="logo">
+                <img src="logo.png" alt="HerBlue" style="height: 60px; width: auto; display: block;">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="about.html" style="color: #4b0082; font-weight: bold;">Tentang Kami</a></li>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="contact.html">Kontak</a></li>
+                    <li><a href="login.html">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+   <main class="container">
+    <section class="hero-about">
+        <span style="color: #4b0082; font-weight: bold; text-transform: uppercase; letter-spacing: 2px;">Sejak 2026</span>
+        <h1>Menyeduh Kebaikan Alam</h1>
+        <p style="color: #666; max-width: 800px; margin: 20px auto; font-size: 18px; line-height: 1.6;">
+            HerBlue bukan sekadar minuman. Kami adalah jembatan antara tradisi herbal Indonesia dengan gaya hidup modern yang serba cepat.
+        </p>
+    </section>
+
+    <section class="philosophy-section">
+        <div style="flex: 1; min-width: 300px;">
+            <h2 style="color: #4b0082; font-size: 32px; margin-bottom: 20px;">Cerita Kami</h2>
+            <p style="margin-bottom: 20px; line-height: 1.8; color: #444;">
+                Berawal dari koridor kampus <strong>Universitas Negeri Makassar</strong>, sekelompok mahasiswa Bisnis Digital melihat potensi besar pada bunga telang yang sering terlupakan di pekarangan rumah. 
+            </p>
+            <p style="margin-bottom: 20px; line-height: 1.8; color: #444;">
+                Kami menyadari bahwa generasi muda membutuhkan alternatif minuman segar yang tidak hanya "instan", tapi juga membawa manfaat nyata bagi tubuh. Dari dapur kecil eksperimental hingga menjadi brand HerBlue, misi kami tetap sama: Mengubah persepsi minuman herbal menjadi sesuatu yang *cool*, modern, dan terjangkau.
+            </p>
+        </div>
+        <div class="image-container" style="flex: 1; min-width: 300px;">
+            <img src="bunga telang.jpeg" alt="Proses HerBlue" style="box-shadow: 0 20px 50px rgba(75, 0, 130, 0.2);">
+        </div>
+    </section>
+
+    <section style="margin-bottom: 100px;">
+        <h2 style="text-align: center; color: #4b0082; margin-bottom: 50px;">Kenapa Harus HerBlue?</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 40px; margin-bottom: 10px;">🌱</div>
+                <h4 style="color: #4b0082;">100% Organik</h4>
+                <p style="font-size: 14px; color: #777;">Bunga telang pilihan langsung dari petani lokal Sulawesi.</p>
+            </div>
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 40px; margin-bottom: 10px;">🧪</div>
+                <h4 style="color: #4b0082;">Tanpa Pengawet</h4>
+                <p style="font-size: 14px; color: #777;">Keaslian rasa buah dan bunga yang terjaga secara alami.</p>
+            </div>
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 40px; margin-bottom: 10px;">💙</div>
+                <h4 style="color: #4b0082;">Kaya Antioksidan</h4>
+                <p style="font-size: 14px; color: #777;">Membantu menangkal radikal bebas dalam aktivitas harianmu.</p>
+            </div>
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 40px; margin-bottom: 10px;">🇮🇩</div>
+                <h4 style="color: #4b0082;">Local Pride</h4>
+                <p style="font-size: 14px; color: #777;">Produk kebanggaan mahasiswa Bisnis Digital UNM.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 style="text-align: center; color: #4b0082;">Komitmen Kami</h2>
+        <div class="vision-mission-grid">
+            <div class="card-about">
+                <h3>Visi</h3>
+                <p>Menjadi pemimpin pasar minuman fungsional berbasis herbal di Indonesia yang menginspirasi gaya hidup sehat dan berkelanjutan bagi milenial dan Gen-Z.</p>
+            </div>
+            <div class="card-about">
+                <h3>Misi</h3>
+                <p>Menciptakan ekosistem bisnis yang memberdayakan UMKM, menjamin standar kualitas internasional pada setiap kemasan, dan terus berinovasi dalam riset pangan herbal.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="text-align: center; margin-top: 100px; padding: 60px; background: #4b0082; border-radius: 30px; color: white; box-shadow: 0 20px 40px rgba(75, 0, 130, 0.3);">
+        <h2 style="margin-bottom: 20px;">Siap Merasakan Kesegarannya?</h2>
+        <p style="margin-bottom: 30px; opacity: 0.9;">Dukung produk lokal dan mulai hidup sehat hari ini.</p>
+        <a href="index.html#menu" style="background: white; color: #4b0082; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; transition: 0.3s; display: inline-block;">Jelajahi Menu</a>
+    </section>
+</main>

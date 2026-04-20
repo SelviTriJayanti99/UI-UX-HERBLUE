@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herblue - Kesegaran Bunga Telang Alami</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+    /* Latar belakang halaman agar gradasi tetap terasa hidup */
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #f8f9ff 0%, #eaddff 100%);
+        background-attachment: fixed;
+    }
+
+    /* Pengaturan Grid agar kotak tidak lonjong/kurus */
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+        gap: 30px;
+        padding: 40px 20px;
+    }
+
+    /* Bentuk kotak persis seperti gambar dengan glow #4B0082 */
+.menu-item {
+    background-color: #ffffff !important;
+    border-radius: 25px;
+    padding: 30px 25px;
+    text-align: center;
+    border: none;
+    transition: all 0.3s ease-in-out;
+    
+    /* TETAP MENGGUNAKAN WARNA GLOW PEKAT TADI */
+    box-shadow: 0 0 25px rgba(75, 0, 130, 0.4), 
+                0 0 50px rgba(138, 43, 226, 0.3);
+
+    /* LOGIKA PERBAIKAN BENTUK KOTAK */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Memaksa tombol tetap di bawah */
+    height: 100%; /* Agar semua kotak dalam satu baris tingginya sama */
+    min-height: 480px; /* Menjaga agar kotak tidak terlalu pendek */
+}
+
+/* Efek Hover tetap menyala terang */
+.menu-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(75, 0, 130, 0.6), 
+                0 0 60px rgba(138, 43, 226, 0.5);
+}
+
+/* Mengatur Gambar agar sejajar */
+.menu-item img {
+    height: 160px; /* Tinggi gambar diseragamkan */
+    object-fit: contain;
+    margin-bottom: 20px;
+    width: auto;
+}
+
+/* Mengatur Teks Deskripsi */
+.menu-item p {
+    flex-grow: 1; /* Mengambil sisa ruang agar tombol terdorong ke bawah */
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 15px;
+    height: 65px; /* Batas tinggi teks agar rapi */
+    overflow-y: auto;
+    
+    /* Menghilangkan scrollbar */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.menu-item p::-webkit-scrollbar {
+    display: none;
+}
+
+/* Harga tetap tegas */
+.price {
+    font-weight: 700;
+    color: #4B0082;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* Tombol Beli Sekarang selalu di posisi bawah */
+.btn-buy {
+    background: #4B0082 !important;
+    color: white !important;
+    padding: 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    margin-top: auto; /* Memastikan tombol tidak naik jika teks sedikit */
+}
+/* --- GAYA HERO BARU YANG ELEGAN & ESTETIK --- */
+
+/* Pengaturan Dasar Hero */
+/* --- GAYA HERO BARU YANG ELEGAN & ESTETIK --- */
+
+/* Pengaturan Dasar Hero */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    /* UBAH BAGIAN INI */
+    /* Tambahkan padding atas yang besar agar konten terdorong ke bawah sejak awal */
+    padding-top: 180px !important; 
+    padding-bottom: 100px;
+    padding-left: 50px;
+    padding-right: 50px;
+
+    /* PASTIKAN INI NOL */
+    margin-top: 0 !important;
+    
+    /* Latar Belakang Gradasi & Gambar Blur */
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(75, 0, 130, 0.1) 0%, transparent 40%),
+        url('background-telang.jpg'); /* Gunakan gambar asli Anda */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Container Konten Hero */
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Sisi Kiri (Teks) */
+.hero-text {
+    flex: 1;
+    max-width: 600px;
+    color: #1a1a1a;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text h1 {
+    font-size: clamp(36px, 5vw, 56px); /* Ukuran teks responsif */
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.hero-text h1 span {
+    color: #4b0082; /* Warna ungu utama #4b0082 */
+    position: relative;
+    display: inline-block;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 550px; /* Menjaga teks tidak terlalu panjang ke kanan */
+    
+    /* 1. Ganti warna ke Putih agar kontras dengan foto */
+    color: #ffffff; 
+    
+    /* 2. Tambahkan ketebalan sedikit agar huruf tidak tipis */
+    font-weight: 500; 
+    
+    /* 3. TAMBAHKAN BAYANGAN (Ini kuncinya agar teks "lepas" dari background) */
+    text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.7); 
+}
+
+/* Tombol CTA (Mewah & Glow) */
+.btn-mewah {
+    display: inline-block;
+    background: #4b0082 !important; /* Warna pekat #4b0082 */
+    color: white !important;
+    text-decoration: none;
+    padding: 18px 45px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 30px rgba(75, 0, 130, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-mewah:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(75, 0, 130, 0.6);
+}
+
+/* Sisi Kanan (Gambar Produk - Glassmorphism) */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+    z-index: 1;
+}
+
+/* Efek Kaca di belakang Produk */
+.glass-effect {
+    position: absolute;
+    top: 50%;
+    right: 0%;
+    transform: translate(10%, -50%);
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    border-radius: 50%; /* Bulat sempurna */
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    /* Glow warna #4b0082 pekat */
+    box-shadow: 0 0 80px rgba(75, 0, 130, 0.4);
+    z-index: -1;
+}
+
+/* Gambar Kaleng agar melayang */
+.hero-image img {
+    width: auto;
+    max-height: 480px; /* Ukuran kaleng lebih menonjol */
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+    /* Animasi mengapung pelan */
+    animation: floatCan 4s ease-in-out infinite;
+}
+
+/* Animasi Mengapung (Floating) */
+@keyframes floatCan {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- Penyesuaian Header agar Menyatu --- */
+header {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(75, 0, 130, 0.1);
+    box-shadow: none !important;
+}
+
+/* Perbaikan Navigasi */
+nav ul li a {
+    color: #333 !important;
+}
+
+/* Responsif Mobile */
+@media (max-width: 992px) {
+    .hero { padding: 0 20px; margin-top: 0; }
+    .hero-container { flex-direction: column; text-align: center; }
+    .hero-text { margin-bottom: 50px; }
+    .hero-image { justify-content: center; width: 100%; }
+    .glass-effect { width: 280px; height: 280px; transform: translate(0, -50%); }
+    .hero-image img { max-height: 350px; }
+}
+
+/* Tombol CTA (Mewah & Glow) */
+.btn-mewah {
+    display: inline-block;
+    background: #4b0082 !important; /* Warna pekat #4b0082 */
+    color: white !important;
+    text-decoration: none;
+    padding: 18px 45px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 30px rgba(75, 0, 130, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-mewah:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(75, 0, 130, 0.6);
+}
+
+/* Sisi Kanan (Gambar Produk - Glassmorphism) */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+    z-index: 1;
+}
+
+/* Efek Kaca di belakang Produk */
+.glass-effect {
+    position: absolute;
+    top: 50%;
+    right: 0%;
+    transform: translate(10%, -50%);
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    border-radius: 50%; /* Bulat sempurna */
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    /* Glow warna #4b0082 pekat */
+    box-shadow: 0 0 80px rgba(75, 0, 130, 0.4);
+    z-index: -1;
+}
+
+/* Gambar Kaleng agar melayang */
+.hero-image img {
+    width: auto;
+    max-height: 480px; /* Ukuran kaleng lebih menonjol */
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+    /* Animasi mengapung pelan */
+    animation: floatCan 4s ease-in-out infinite;
+}
+
+/* Animasi Mengapung (Floating) */
+@keyframes floatCan {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- Penyesuaian Header agar Menyatu --- */
+header {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(75, 0, 130, 0.1);
+    box-shadow: none !important;
+}
+
+/* Perbaikan Navigasi */
+nav ul li a {
+    color: #333 !important;
+}
+
+/* Responsif Mobile */
+@media (max-width: 992px) {
+    .hero { padding: 0 20px; margin-top: 0; }
+    .hero-container { flex-direction: column; text-align: center; }
+    .hero-text { margin-bottom: 50px; }
+    .hero-image { justify-content: center; width: 100%; }
+    .glass-effect { width: 280px; height: 280px; transform: translate(0, -50%); }
+    .hero-image img { max-height: 350px; }
+}
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+             <div class="logo">
+    <img src="logo.png" alt="HerBlue" style="height: 90px; width: auto; display: block; transform: scale(1.15); transform-origin: left center;">
+</div>
+           <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="faq.html" class="active">FAQ</a></li>
+                    <li><a href="contact.html">Kontak</a></li>
+                    <li><a href="login.html"><i class="fas fa-user"></i> Profil</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+    <div class="hero-container container">
+        
+        <div class="hero-text">
+            <h1>Kesegaran Alami<br><span>Bunga Telang</span></h1>
+            <p>
+                Nikmati perpaduan unik rasa buah asli dan khasiat herbal bunga telang dalam setiap kaleng HerBlue. Segar, sehat, dan penuh warna untuk harimu.
+            </p>
+            <a href="#menu" class="btn-cta btn-mewah">Eksplor Menu</a>
+        </div>
+
+        
+    </div>
+</section>
+
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2>Menu Kami</h2>
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <img src="bunga telang.jpeg">
+                    <h3>Bunga Kering Premium</h3>
+                    <p>Bunga telang kering pilihan untuk seduhan teh herbal harian yang menenangkan dan kaya antioksidan.</p>
+                    <span class="price">Rp 25.000</span>
+                    <a href="checkout.html?img=bunga telang.jpeg&name=Bunga Kering Premium&price=Rp 25.000" class="btn-buy" style="display: block; background: #4b0082; color: white; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; margin-top: 10px; font-weight: bold;">Beli Sekarang</a>
+                </div>
+
+                <div class="menu-item">
+                    <img src="bubuk.jpeg">
+                    <h3>Bubuk Bunga Telang</h3>
+                    <p>Ekstrak bunga telang murni yang mudah larut. Solusi praktis untuk minuman sehat dan pewarna alami.</p>
+                    <span class="price">Rp 25.000</span>
+                    <a href="checkout.html?img=bubuk.jpeg&name=Bubuk Bunga Telang&price=Rp 25.000" class="btn-buy" style="display: block; background: #4b0082; color: white; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; margin-top: 10px; font-weight: bold;">Beli Sekarang</a>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="kaleng strawberry.jpeg">
+                    <h3>Herblue Strawberry Fresh</h3>
+                    <p>"Pelepas dahaga terbaik! Kombinasi sari stroberi dan telang biru yang bikin segar seharian.</p>
+                    <span class="price">Rp 13.000</span>
+                   <a href="checkout.html?img=kaleng strawberry.jpeg&name=Herblue Strawberry Fresh&price=Rp 25.000" class="btn-buy" style="display: block; background: #4b0082; color: white; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; margin-top: 10px; font-weight: bold;">Beli Sekarang</a>
+                </div>
+
+                <div class="menu-item">
+                    <img src="original.jpeg"Herblue Original Bunga Telang">
+                    <h3>Herblue Bunga Telang</h3>
+                    <p>Rasa original HerBlue yang khas. Teman sehat yang pas untuk menemani padatnya aktivitasmu.</p>
+                    <span class="price">Rp 13.000</span>
+                  <a href="checkout.html?img=original.jpeg&name=Herblue Bunga Telang&price=Rp 20.000" class="btn-buy" style="display: block; background: #4b0082; color: white; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; margin-top: 10px; font-weight: bold;">Beli Sekarang</a>
+                </div>
+
+                <div class="menu-item">
+                    <img src="kaleng lemon.jpeg"Herblue Lemon Fresh">
+                    <h3>Herblue Lemon Fresh</h3>
+                    <p>Kembalikan semangatmu dengan boost vitamin C dari lemon dan antioksidan telang dalam satu kaleng.</p>
+                    <span class="price">Rp 13.000</span>
+                   <a href="checkout.html?img=kaleng lemon.jpeg&name=Herblue Lemon Fresh&price=Rp 20.000" class="btn-buy" style="display: block; background: #4b0082; color: white; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; margin-top: 10px; font-weight: bold;">Beli Sekarang</a>
+                </div>
+
+                <div class="menu-item">
+                    <img src="madu.jpeg"Herblue Lemon Fresh">
+                    <h3>Herblue Honey Fresh</h3>
+                    <p>Manisnya madu alami berpadu dengan teh telang. Pilihan manis yang lebih sehat dan melegakan tenggorokan.</p>
+                    <span class="price">Rp 13.000</span>
+                    <a href="checkout.html?img=madu.jpeg&name=Herblue Lemon Fresh&price=Rp 20.000" class="btn-buy" style="display: block; background: #4b0082; color: white; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; margin-top: 10px; font-weight: bold;">Beli Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Herblue Indonesia. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
